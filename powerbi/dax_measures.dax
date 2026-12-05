@@ -1,0 +1,90 @@
+Total Students =
+COUNTROWS ( dim_student )
+
+Passed Students =
+CALCULATE (
+    COUNTROWS ( fact_student_results ),
+    fact_student_results[pass_status] = "PASS"
+)
+
+Failed Students =
+CALCULATE (
+    COUNTROWS ( fact_student_results ),
+    fact_student_results[pass_status] = "FAIL"
+)
+
+Detained Students (Low Attendance) =
+CALCULATE (
+    COUNTROWS ( fact_student_results ),
+    fact_student_results[pass_status] = "DETAINED"
+)
+
+Class Pass Rate % =
+DIVIDE ( [Passed Students], [Total Students], 0 )
+
+Average Score % =
+AVERAGE ( fact_student_results[overall_pct] )
+
+Average Attendance % =
+DIVIDE (
+    SUM ( fact_student_results[total_classes_attended] ),
+    SUM ( fact_student_results[total_classes_held] ),
+    0
+)
+
+Low Attendance Count (<75%) =
+CALCULATE (
+    COUNTROWS ( fact_student_results ),
+    fact_student_results[overall_attendance_pct] < 75
+)
+
+Low Attendance Rate % =
+DIVIDE ( [Low Attendance Count (<75%)], [Total Students], 0 )
+
+Dynamic Class Rank =
+IF (
+    SELECTEDVALUE ( fact_student_results[pass_status] ) = "PASS",
+    RANKX (
+        FILTER ( ALLSELECTED ( fact_student_results ), fact_student_results[pass_status] = "PASS" ),
+        CALCULATE ( SUM ( fact_student_results[total_marks] ) ),
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK ()
+)
+
+Is Topper (Top 3) =
+IF ( NOT ISBLANK ( [Dynamic Class Rank] ) && [Dynamic Class Rank] <= 3, "Topper", "Standard" )
+
+Subject Pass Count =
+CALCULATE (
+    COUNTROWS ( fact_student_marks ),
+    fact_student_marks[subject_status] = "PASS"
+)
+
+Subject Absent Count =
+CALCULATE (
+    COUNTROWS ( fact_student_marks ),
+    fact_student_marks[is_absent] = 1
+)
+
+Subject Pass Rate % =
+DIVIDE (
+    [Subject Pass Count],
+    COUNTROWS ( fact_student_marks ),
+    0
+)
+
+Average Subject Marks =
+AVERAGE ( fact_student_marks[total_marks] )
+
+Monthly Attendance % =
+DIVIDE (
+    SUM ( fact_attendance_monthly[classes_attended] ),
+    SUM ( fact_attendance_monthly[classes_held] ),
+    0
+)
+
+Attendance Shortfall % =
+MAX ( 0, 75 - SELECTEDVALUE ( fact_student_results[overall_attendance_pct] ) )

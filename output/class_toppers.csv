@@ -1,0 +1,13 @@
+dense_rank,standard_rank,student_id,roll_no,student_name,department,section,total_marks,overall_pct,overall_attendance_pct,overall_grade
+1,1,STU001,2024CS001,Arjun Iyer,CS,A,465,93.0,95.0,O
+1,1,STU002,2024CS002,Ayaan Malhotra,CS,A,465,93.0,92.0,O
+2,3,STU096,2024ECE096,Kavya Patel,ECE,B,456,91.2,91.0,O
+3,4,STU098,2024IT098,Tanvi Malhotra,IT,A,452,90.4,79.0,O
+4,5,STU018,2024IT018,Tanvi Malhotra,IT,A,450,90.0,94.0,O
+5,6,STU094,2024CS094,Saanvi Malhotra,CS,B,449,89.8,96.5,A+
+6,7,STU049,2024CS049,Pooja Iyer,CS,A,442,88.4,93.0,A+
+7,8,STU076,2024CS076,Kavya Patel,CS,B,441,88.2,88.0,A+
+8,9,STU003,2024CS003,Diya Desai,CS,A,440,88.0,90.0,A+
+8,9,STU109,2024CS109,Pooja Iyer,CS,A,440,88.0,78.5,A+
+9,11,STU106,2024CS106,Kavya Malhotra,CS,B,438,87.6,87.0,A+
+10,12,STU088,2024CS088,Tanvi Patel,CS,B,436,87.2,90.0,A+

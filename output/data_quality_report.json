@@ -1,0 +1,22 @@
+{
+  "students": {
+    "raw_rows": 121,
+    "clean_rows": 120,
+    "duplicates_removed": 1,
+    "whitespace_or_case_fixed": 4,
+    "missing_emails_filled": 1
+  },
+  "marks": {
+    "raw_rows": 604,
+    "clean_rows": 600,
+    "duplicates_removed": 1,
+    "absent_marks_normalized": 21,
+    "quarantined_rows": 3
+  },
+  "attendance": {
+    "raw_rows": 2402,
+    "clean_rows": 2400,
+    "duplicates_removed": 1,
+    "quarantined_rows": 1
+  }
+}

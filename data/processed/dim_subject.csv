@@ -1,0 +1,6 @@
+subject_code,subject_name,credits,max_internal,max_external,max_total
+SUB101,Data Structures & Algorithms,4,30,70,100
+SUB102,Database Management Systems,4,30,70,100
+SUB103,Python Programming,3,30,70,100
+SUB104,Operating Systems,4,30,70,100
+SUB105,Discrete Mathematics,3,30,70,100
